@@ -293,11 +293,42 @@ st.markdown("""
         display: none !important;
     }
 
-    /* Style for st.radio horizontal container */
+    /* Center the element-container of the radio widget to align it to the middle of the page */
+    div.element-container:has(div[data-testid="stRadio"]) {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    /* Center the stRadio container itself and its children */
+    div[data-testid="stRadio"] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Intermediate wrapper must be transparent and centered */
     div[data-testid="stRadio"] > div {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Style for the actual options group card */
+    div[data-testid="stRadio"] [role="radiogroup"] {
         display: flex !important;
         flex-direction: row !important;
         justify-content: center !important;
+        align-items: center !important;
         gap: 15px !important;
         background-color: #FFFFFF !important;
         padding: 10px 15px !important;
@@ -305,7 +336,10 @@ st.markdown("""
         box-shadow: 0 4px 12px rgba(15, 118, 110, 0.05) !important;
         border: 1px solid #E6F4F0 !important;
         margin-bottom: 25px !important;
-        width: 100% !important;
+        width: max-content !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        align-self: center !important;
     }
     
     /* Hide the radio circles */
@@ -319,25 +353,65 @@ st.markdown("""
         border: none !important;
         border-radius: 8px !important;
         padding: 8px 16px !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    div[data-testid="stRadio"] label p {
         color: #4B5563 !important;
         font-weight: 500 !important;
         font-size: 0.95rem !important;
-        cursor: pointer !important;
-        transition: all 0.2s ease-in-out !important;
     }
 
     /* Hover effect */
     div[data-testid="stRadio"] label:hover {
         background-color: #E6F4F0 !important;
+    }
+    div[data-testid="stRadio"] label:hover p {
         color: #0F766E !important;
     }
 
     /* Active/Checked state using :has() */
     div[data-testid="stRadio"] label:has(input:checked) {
-        background-color: #0F766E !important;
-        color: #FFFFFF !important;
+        background-color: #D1FAE5 !important; /* Hijau muda */
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15) !important;
+    }
+    div[data-testid="stRadio"] label:has(input:checked) p {
+        color: #0F766E !important; /* Hijau tua */
         font-weight: 600 !important;
-        box-shadow: 0 2px 6px rgba(15, 118, 110, 0.2) !important;
+    }
+
+    /* Style primary buttons and form submit buttons to be light green (#D1FAE5) with dark green text (#0F766E) */
+    div.stButton > button[kind="primary"], 
+    div.stFormSubmitButton > button {
+        background-color: #D1FAE5 !important;
+        color: #0F766E !important;
+        border: 1px solid #A7F3D0 !important;
+        font-weight: 600 !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    div.stButton > button[kind="primary"]:hover, 
+    div.stFormSubmitButton > button:hover {
+        background-color: #A7F3D0 !important;
+        color: #0F766E !important;
+        border: 1px solid #6EE7B7 !important;
+    }
+
+    /* Style input areas (text, number, and select box) to have a white background */
+    div[data-testid="stTextInput"] div[data-baseweb="input"],
+    div[data-testid="stTextInput"] input,
+    div[data-testid="stNumberInput"] div[data-baseweb="input"],
+    div[data-testid="stNumberInput"] input,
+    div[data-testid="stNumberInput"] button,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+    div[data-baseweb="input"],
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="input"] input,
+    div[data-baseweb="select"] > div,
+    div.stTextInput > div > div,
+    div.stNumberInput > div > div,
+    div.stSelectbox > div > div {
+        background-color: #FFFFFF !important;
+        background: #FFFFFF !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -564,27 +638,28 @@ def forward_chaining_menu(tee):
 # 10. HEADER DAN NAVIGASI HORIZONTAL
 # ==============================================================================
 # Global Header
-st.markdown('<h1 class="main-title">Rekomendasi Menu Diet Penderita Diabetes Mellitus<br/>Berdasarkan Kebutuhan Kalori Harian</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-title">Rekomendasi Menu Diet Penderita Diabetes Mellitus<br/>Berdasarkan Kebutuhan Energi Harian</h1>', unsafe_allow_html=True)
 st.markdown('<p class="subtitle">Menggunakan Metode Forward Chaining</p>', unsafe_allow_html=True)
 
 # Page Mapping
 page_to_nav = {
     "Beranda": "🏠 Beranda",
     "Konsultasi": "🩺 Konsultasi Diet Diabetes",
-    "Hasil": "📊 Hasil Rekomendasi",
-    "Basis Pengetahuan": "📚 Basis Pengetahuan"
+    "Hasil": "📊 Hasil Rekomendasi"
 }
 nav_to_page = {v: k for k, v in page_to_nav.items()}
 
 nav_options = [
     "🏠 Beranda",
     "🩺 Konsultasi Diet Diabetes",
-    "📊 Hasil Rekomendasi",
-    "📚 Basis Pengetahuan"
+    "📊 Hasil Rekomendasi"
 ]
 
 # Find current index based on session state page
-current_nav = page_to_nav.get(st.session_state.page, "🏠 Beranda")
+if st.session_state.page not in page_to_nav:
+    st.session_state.page = "Beranda"
+
+current_nav = page_to_nav[st.session_state.page]
 nav_index = nav_options.index(current_nav)
 
 # Render horizontal navigation using st.radio
@@ -606,61 +681,38 @@ if nav_choice != current_nav:
 # ==============================================================================
 if st.session_state.page == "Beranda":
     
-    col1, col2 = st.columns([3, 2])
+    st.markdown(f"""
+    <div class="custom-card">
+        <div class="card-title">Deskripsi Aplikasi</div>
+        <div class="card-content">
+            Aplikasi ini membantu penderita Diabetes Mellitus memperoleh rekomendasi menu makanan sehat berdasarkan kebutuhan energi harian menggunakan metode <b>Forward Chaining</b>. 
+            Sistem akan menghitung status antropometri tubuh Anda untuk menentukan kebutuhan energi dasar dan total energi harian. Selanjutnya, aturan-aturan pakar akan dievaluasi untuk menyusun menu makanan harian yang tepat.
+        </div>
+        <div class="info-box">
+            ⚠️ <b>Disclaimer:</b> Aplikasi ini dibuat berdasarkan penelitian jurnal ilmiah dan hanya digunakan sebagai alat bantu rekomendasi awal, bukan sebagai pengganti konsultasi langsung dengan dokter spesialis atau ahli gizi (nutritionist).
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
     
-    with col1:
-        st.markdown(f"""
-        <div class="custom-card">
-            <div class="card-title">📖 Deskripsi Aplikasi</div>
-            <div class="card-content">
-                Aplikasi ini membantu penderita Diabetes Mellitus memperoleh rekomendasi menu makanan sehat berdasarkan kebutuhan energi harian menggunakan metode <b>Forward Chaining</b>. 
-                Sistem akan menghitung status antropometri tubuh Anda untuk menentukan kebutuhan energi dasar dan total energi harian. Selanjutnya, aturan-aturan pakar akan dievaluasi untuk menyusun menu makanan harian yang tepat.
-            </div>
-            <div class="info-box">
-                ⚠️ <b>Disclaimer:</b> Aplikasi ini dibuat berdasarkan penelitian jurnal ilmiah dan hanya digunakan sebagai alat bantu rekomendasi awal, bukan sebagai pengganti konsultasi langsung dengan dokter spesialis atau ahli gizi (nutritionist).
-            </div>
+    st.markdown("""
+    <div class="custom-card">
+        <div class="card-title">Informasi Singkat Parameter Tubuh</div>
+        <div class="card-content">
+            <ul class="check-list">
+                <li><b>IMT (Indeks Massa Tubuh)</b>: Digunakan untuk mengetahui status berat badan Anda (Kurus, Normal, Overweight, Obesitas).</li>
+                <li><b>BMR (Basal Metabolic Rate)</b>: Kebutuhan energi dasar yang diperlukan tubuh untuk menjalankan fungsi organ vital dalam keadaan istirahat total.</li>
+                <li><b>TEE (Total Energy Expenditure)</b>: Jumlah total energi (kalori) yang dibutuhkan tubuh dalam sehari setelah memperhitungkan tingkat aktivitas fisik.</li>
+                <li><b>Forward Chaining</b>: Metode penelusuran sistem pakar yang memulai dari fakta-fakta yang ada (nilai TEE dan aturan diet) untuk menarik kesimpulan berupa susunan menu makanan sehat.</li>
+            </ul>
         </div>
-        """, unsafe_allow_html=True)
-        
-        st.markdown("""
-        <div class="custom-card">
-            <div class="card-title">ℹ️ Informasi Singkat Parameter Tubuh</div>
-            <div class="card-content">
-                <ul class="check-list">
-                    <li><b>IMT (Indeks Massa Tubuh)</b>: Digunakan untuk mengetahui status berat badan Anda (Kurus, Normal, Overweight, Obesitas).</li>
-                    <li><b>BMR (Basal Metabolic Rate)</b>: Kebutuhan energi dasar yang diperlukan tubuh untuk menjalankan fungsi organ vital dalam keadaan istirahat total.</li>
-                    <li><b>TEE (Total Energy Expenditure)</b>: Jumlah total energi (kalori) yang dibutuhkan tubuh dalam sehari setelah memperhitungkan tingkat aktivitas fisik.</li>
-                    <li><b>Forward Chaining</b>: Metode penelusuran sistem pakar yang memulai dari fakta-fakta yang ada (nilai TEE dan aturan diet) untuk menarik kesimpulan berupa susunan menu makanan sehat.</li>
-                </ul>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-    with col2:
-        st.markdown("""
-        <div class="custom-card" style="text-align: center;">
-            <div class="card-title" style="justify-content: center;">🔄 Cara Kerja Sistem</div>
-            <div class="flow-container">
-                <div class="flow-step">Input Data Pengguna (Antropometri)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Hitung IMT & Tentukan Status Gizi</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Hitung Nilai BMR (Harris-Benedict)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Hitung Nilai TEE (Kebutuhan Kalori)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Forward Chaining (Evaluasi Rule 1-4)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step" style="background-color: #D1FAE5; border-color: #A7F3D0; color: #047857;">Rekomendasi Menu Makanan Sehat</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        # Button to go to consultation page
-        st.markdown("<br>", unsafe_allow_html=True)
-        if st.button("Mulai Konsultasi Diet 🩺", use_container_width=True, type="primary"):
-            st.session_state.page = "Konsultasi"
-            st.rerun()
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Button to go to consultation page
+    st.markdown("<br>", unsafe_allow_html=True)
+    if st.button("Mulai Konsultasi Diet 🩺", use_container_width=True, type="primary"):
+        st.session_state.page = "Konsultasi"
+        st.rerun()
 
 # ==============================================================================
 # 12. HALAMAN KONSULTASI
@@ -669,7 +721,6 @@ elif st.session_state.page == "Konsultasi":
     col1, col2 = st.columns([3, 2])
     
     with col1:
-        st.markdown('<div class="custom-card">', unsafe_allow_html=True)
         st.subheader("Form Data Pengguna")
         
         with st.form("form_konsultasi"):
@@ -690,9 +741,7 @@ elif st.session_state.page == "Konsultasi":
                 index=["Ringan", "Sedang", "Berat"].index(st.session_state.level_aktivitas)
             )
             
-            submit_button = st.form_submit_button("Proses Konsultasi 🚀", use_container_width=True)
-            
-        st.markdown('</div>', unsafe_allow_html=True)
+            submit_button = st.form_submit_button("Proses Konsultasi", use_container_width=True)
         
         if submit_button:
             if not input_nama.strip():
@@ -730,7 +779,7 @@ elif st.session_state.page == "Konsultasi":
     with col2:
         st.markdown("""
         <div class="custom-card">
-            <div class="card-title">🏃 Penjelasan Level Aktivitas</div>
+            <div class="card-title">Penjelasan Level Aktivitas</div>
             <div class="card-content">
                 <p>Pilih level aktivitas fisik yang paling mendekati rutinitas harian Anda untuk akurasi perhitungan kalori:</p>
                 <div style="margin-bottom: 12px; padding: 10px; background-color: #F8FAFC; border-radius: 6px; border-left: 3px solid #94A3B8;">
@@ -769,7 +818,7 @@ elif st.session_state.page == "Hasil":
         # 1. Ringkasan Data Pengguna
         st.markdown(f"""
         <div class="custom-card">
-            <div class="card-title">👤 Data Profil Pengguna</div>
+            <div class="card-title">Data Profil Pengguna</div>
             <div class="card-content">
                 <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
                     <tr>
@@ -796,7 +845,7 @@ elif st.session_state.page == "Hasil":
         """, unsafe_allow_html=True)
         
         # 2. Metrik Hasil Perhitungan
-        st.markdown("<h3 style='margin-bottom:10px;'>📊 Metrik Status Kesehatan & Kalori</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='margin-bottom:10px;'>Metrik Status Kesehatan & Kalori</h3>", unsafe_allow_html=True)
         
         # Map class for IMT Status
         imt_class = "status-normal"
@@ -893,7 +942,7 @@ elif st.session_state.page == "Hasil":
                 
                 # Show Nutrients Summary for this meal
                 st.markdown(f"""
-                <div style="background-color: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px dashed #CBD5E1; margin-top: 10px;">
+                <div style="background-color: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px solid #CBD5E1; margin-top: 10px;">
                     <span style="font-weight:600; color:#0F766E;">Total Nutrisi Menu {jadwal}:</span>
                     <span style="margin-left: 15px;">🔥 Kalori: <b>{jadwal_data['total_kalori']} kkal</b></span> | 
                     <span style="margin-left: 10px;">🌾 Karbohidrat: <b>{jadwal_data['total_karbohidrat']} g</b></span> | 
@@ -915,7 +964,7 @@ elif st.session_state.page == "Hasil":
         # 6. Kesimpulan & Penutup
         st.markdown(f"""
         <div class="custom-card" style="border-left: 5px solid #0F766E; background-color: #F0FDFA;">
-            <div class="card-title" style="color: #0F766E;">📝 Kesimpulan</div>
+            <div class="card-title" style="color: #0F766E;">Kesimpulan</div>
             <div class="card-content" style="color: #0F766E; font-weight: 500;">
                 Berdasarkan data tubuh dan tingkat aktivitas yang dimasukkan, sistem menghitung IMT, BMR dan TEE untuk menentukan kebutuhan energi harian. Selanjutnya metode Forward Chaining digunakan untuk menyusun menu makanan sehat berdasarkan aturan dan pembatasan kalori sehingga menghasilkan rekomendasi menu yang sesuai bagi penderita Diabetes Mellitus.
             </div>
@@ -943,87 +992,7 @@ elif st.session_state.page == "Hasil":
             st.session_state.page = "Konsultasi"
             st.rerun()
 
-# ==============================================================================
-# 14. HALAMAN BASIS PENGETAHUAN
-# ==============================================================================
-elif st.session_state.page == "Basis Pengetahuan":
-    tab1, tab2, tab3 = st.tabs(["🍎 Data Kandungan Makanan", "📑 Rule Base (Aturan)", "🔄 Alur Inferensi Sistem"])
-    
-    with tab1:
-        st.markdown("""
-        <div class="custom-card">
-            <div class="card-title">🥗 Daftar Bahan Makanan & Informasi Gizi (Per Porsi/Sajian)</div>
-            <div class="card-content">
-                Berikut adalah 24 bahan makanan sehat yang dirujuk oleh sistem pakar untuk menyusun menu diet penderita diabetes.
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        st.dataframe(df_makanan, use_container_width=True, hide_index=True)
-        
-    with tab2:
-        st.markdown("""
-        <div class="custom-card">
-            <div class="card-title">📜 Daftar Aturan Sistem Pakar (Rule Base)</div>
-            <div class="card-content">
-                Aturan-aturan berikut merupakan representasi logika yang diadaptasi langsung dari penelitian jurnal utama:
-                <br/><br/>
-                <table style="width:100%; border-collapse:collapse;">
-                    <tr style="background-color:#E6F4F0; border-bottom:2px solid #0F766E;">
-                        <th style="padding:10px; text-align:left; width:15%; color:#0F766E;">Nama Aturan</th>
-                        <th style="padding:10px; text-align:left; color:#0F766E;">Premis (IF) & Konklusi (THEN)</th>
-                    </tr>
-                    <tr style="border-bottom:1px solid #E6F4F0;">
-                        <td style="padding:12px; font-weight:600; color:#0F766E;">Rule 1</td>
-                        <td style="padding:12px;"><b>IF</b> makanan berat belum masuk ke dalam jadwal makan<br/><b>THEN</b> masukkan makanan berat.</td>
-                    </tr>
-                    <tr style="border-bottom:1px solid #E6F4F0;">
-                        <td style="padding:12px; font-weight:600; color:#0F766E;">Rule 2</td>
-                        <td style="padding:12px;"><b>IF</b> makanan berat sudah masuk ke dalam jadwal makan<br/><b>THEN</b> masukkan makanan lain selain makanan berat.</td>
-                    </tr>
-                    <tr style="border-bottom:1px solid #E6F4F0;">
-                        <td style="padding:12px; font-weight:600; color:#0F766E;">Rule 3</td>
-                        <td style="padding:12px;"><b>IF</b> jadwal makan adalah makan siang<br/><b>THEN</b> masukkan makanan lain selain susu.</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:12px; font-weight:600; color:#0F766E;">Rule 4</td>
-                        <td style="padding:12px;"><b>IF</b> kalori per jadwal makan melebihi ambang batas toleransi kalori<br/><b>THEN</b> pindah ke jadwal makan berikutnya.</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-    with tab3:
-        st.markdown("""
-        <div class="custom-card">
-            <div class="card-title">🛠️ Alur Penelusuran Inferensi (Forward Chaining Flow)</div>
-            <div class="card-content">
-                Forward Chaining dimulai dari fakta masukan pengguna, melakukan serangkaian perhitungan antropometri, hingga menarik kesimpulan berupa menu diet:
-            </div>
-            <div class="flow-container" style="margin-top:25px;">
-                <div class="flow-step">Fakta Masukan: Nama, Umur, Berat, Tinggi, Jenis Kelamin, Aktivitas</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Perhitungan IMT & Klasifikasi Status Gizi</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Penghitungan BMR (Rumus Harris-Benedict)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Penghitungan Target Energi Harian (TEE)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step">Pembagian Target Porsi Sesi Makan (30% - 40% - 30%)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step" style="background-color: #FEF3C7; border-color: #FCD34D; color: #92400E;">Evaluasi Rule 3: Eliminasi Susu pada Sesi Makan Siang</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step" style="background-color: #FEF3C7; border-color: #FCD34D; color: #92400E;">Evaluasi Rule 1: Masukkan 1 Porsi Makanan Berat Pertama</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step" style="background-color: #FEF3C7; border-color: #FCD34D; color: #92400E;">Evaluasi Rule 2: Masukkan Makanan Pelengkap (Buah, Ringan, dll)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step" style="background-color: #FEF3C7; border-color: #FCD34D; color: #92400E;">Evaluasi Rule 4: Stop Menu saat Energi Mencapai Target + Toleransi (+50 kkal)</div>
-                <div class="flow-arrow">↓</div>
-                <div class="flow-step" style="background-color: #D1FAE5; border-color: #A7F3D0; color: #047857;">Goal Terpenuhi: Rekomendasi Menu Sarapan, Makan Siang, & Malam</div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+
 
 # ==============================================================================
 # FOOTER
