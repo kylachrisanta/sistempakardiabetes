@@ -74,13 +74,15 @@ st.markdown("""
     }
 
     /* Cards */
-    .custom-card {
-        background-color: #FFFFFF;
-        border-radius: 12px;
-        padding: 20px;
-        box-shadow: 0 4px 15px rgba(15, 118, 110, 0.06);
-        border: 1px solid #E6F4F0;
-        margin-bottom: 18px;
+    .custom-card,
+    div[data-testid="stVerticalBlockBorderHeadingWrapper"],
+    div[class*="stVerticalBlockBorderHeadingWrapper"] {
+        background-color: #FFFFFF !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        box-shadow: 0 4px 15px rgba(15, 118, 110, 0.06) !important;
+        border: 1px solid #E6F4F0 !important;
+        margin-bottom: 18px !important;
     }
 
     .card-title {
@@ -420,30 +422,36 @@ st.markdown("""
 # 4. BASIS PENGETAHUAN DATA MAKANAN
 # ==============================================================================
 data_makanan = [
-    {"id":1,"nama":"Beras Merah","kategori":"Makanan Berat","kalori":218,"karbohidrat":77.6,"lemak":1.8,"protein":7.5,"gula":0},
-    {"id":2,"nama":"Buah Apel","kategori":"Buah","kalori":208,"karbohidrat":55.2,"lemak":0.8,"protein":1.2,"gula":41.6},
-    {"id":3,"nama":"Buah Belimbing","kategori":"Buah","kalori":31,"karbohidrat":6.73,"lemak":0.33,"protein":1.04,"gula":3.98},
-    {"id":4,"nama":"Buah Kiwi","kategori":"Buah","kalori":244,"karbohidrat":58.8,"lemak":2,"protein":4.4,"gula":36},
-    {"id":5,"nama":"Buah Nanas","kategori":"Buah","kalori":50,"karbohidrat":13.1,"lemak":0.1,"protein":0.5,"gula":9.9},
-    {"id":6,"nama":"Buah Pepaya","kategori":"Buah","kalori":43,"karbohidrat":10.82,"lemak":0.26,"protein":0.47,"gula":7.82},
-    {"id":7,"nama":"Bubur Kacang Hijau","kategori":"Makanan Berat","kalori":108,"karbohidrat":17.76,"lemak":3.06,"protein":3.54,"gula":5.67},
-    {"id":8,"nama":"Ikan Salmon Panggang","kategori":"Makanan Berat","kalori":171,"karbohidrat":0.41,"lemak":3.96,"protein":27.3,"gula":0.09},
-    {"id":9,"nama":"Ikan Tuna Panggang","kategori":"Makanan Berat","kalori":153,"karbohidrat":0.41,"lemak":3.96,"protein":27.3,"gula":0.09},
-    {"id":10,"nama":"Jagung","kategori":"Makanan Ringan","kalori":96,"karbohidrat":21,"lemak":1.5,"protein":3.4,"gula":4.5},
-    {"id":11,"nama":"Kacang Merah","kategori":"Makanan Ringan","kalori":336,"karbohidrat":59.5,"lemak":1.7,"protein":23.1,"gula":0},
-    {"id":12,"nama":"Kacang Tanah","kategori":"Makanan Ringan","kalori":570,"karbohidrat":21,"lemak":48,"protein":25,"gula":0},
-    {"id":13,"nama":"Mentimun","kategori":"Makanan Ringan","kalori":45,"karbohidrat":3.63,"lemak":0.11,"protein":0.65,"gula":1.67},
-    {"id":14,"nama":"Sayur Bayam","kategori":"Makanan Berat","kalori":74,"karbohidrat":6.81,"lemak":4.16,"protein":5.33,"gula":0.4},
-    {"id":15,"nama":"Sayur Brokoli","kategori":"Makanan Berat","kalori":34,"karbohidrat":6.6,"lemak":0.4,"protein":2.8,"gula":1.7},
-    {"id":16,"nama":"Sayur Kubis/Kol","kategori":"Makanan Berat","kalori":25,"karbohidrat":5.8,"lemak":0.1,"protein":1.28,"gula":3.2},
-    {"id":17,"nama":"Sayur Sawi Hijau","kategori":"Makanan Berat","kalori":56,"karbohidrat":6.4,"lemak":2.98,"protein":2.73,"gula":0.52},
-    {"id":18,"nama":"Sayur Sawi Putih","kategori":"Makanan Berat","kalori":55,"karbohidrat":2.43,"lemak":0.19,"protein":1.2,"gula":0},
-    {"id":19,"nama":"Susu Bear Brand","kategori":"Susu","kalori":120,"karbohidrat":9,"lemak":7,"protein":6,"gula":0},
-    {"id":20,"nama":"Tahu","kategori":"Makanan Berat","kalori":240,"karbohidrat":2.4,"lemak":18.8,"protein":32.7,"gula":0},
-    {"id":21,"nama":"Telur Rebus","kategori":"Makanan Berat","kalori":288,"karbohidrat":2.24,"lemak":21.12,"protein":25.04,"gula":8.35},
-    {"id":22,"nama":"Tempe","kategori":"Makanan Berat","kalori":193,"karbohidrat":38.3,"lemak":2.2,"protein":64.3,"gula":0},
-    {"id":23,"nama":"Tomat","kategori":"Buah","kalori":72,"karbohidrat":15.6,"lemak":0.8,"protein":3.6,"gula":10.4},
-    {"id":24,"nama":"Wortel","kategori":"Makanan Ringan","kalori":41,"karbohidrat":9.6,"lemak":0.2,"protein":0.9,"gula":4.7}
+    {"id": 1, "nama": "Beras Merah", "kategori": "Makanan Pokok", "porsi": "1 piring sedang (100g)", "kalori": 110, "karbohidrat": 23.0, "lemak": 0.9, "protein": 2.6, "gula": 0.0},
+    {"id": 2, "nama": "Buah Apel", "kategori": "Buah", "porsi": "1 buah sedang (100g)", "kalori": 52, "karbohidrat": 14.0, "lemak": 0.2, "protein": 0.3, "gula": 10.0},
+    {"id": 3, "nama": "Buah Belimbing", "kategori": "Buah", "porsi": "1 buah sedang (100g)", "kalori": 31, "karbohidrat": 6.7, "lemak": 0.3, "protein": 1.0, "gula": 4.0},
+    {"id": 4, "nama": "Buah Kiwi", "kategori": "Buah", "porsi": "1 buah sedang (75g)", "kalori": 46, "karbohidrat": 11.3, "lemak": 0.4, "protein": 0.8, "gula": 6.8},
+    {"id": 5, "nama": "Buah Nanas", "kategori": "Buah", "porsi": "1 potong sedang (100g)", "kalori": 50, "karbohidrat": 13.1, "lemak": 0.1, "protein": 0.5, "gula": 9.9},
+    {"id": 6, "nama": "Buah Pepaya", "kategori": "Buah", "porsi": "1 potong sedang (100g)", "kalori": 43, "karbohidrat": 10.8, "lemak": 0.3, "protein": 0.5, "gula": 7.8},
+    {"id": 7, "nama": "Bubur Kacang Hijau", "kategori": "Makanan Pokok", "porsi": "1 mangkok kecil (150g)", "kalori": 108, "karbohidrat": 17.8, "lemak": 3.1, "protein": 3.5, "gula": 5.7},
+    {"id": 8, "nama": "Ikan Salmon Panggang", "kategori": "Lauk Hewani", "porsi": "1 potong sedang (75g)", "kalori": 156, "karbohidrat": 0.0, "lemak": 9.8, "protein": 16.5, "gula": 0.0},
+    {"id": 9, "nama": "Ikan Tuna Panggang", "kategori": "Lauk Hewani", "porsi": "1 potong sedang (75g)", "kalori": 99, "karbohidrat": 0.0, "lemak": 0.8, "protein": 21.0, "gula": 0.0},
+    {"id": 10, "nama": "Jagung Rebus", "kategori": "Makanan Pokok", "porsi": "1 buah sedang (100g)", "kalori": 96, "karbohidrat": 21.0, "lemak": 1.5, "protein": 3.4, "gula": 4.5},
+    {"id": 11, "nama": "Kacang Merah", "kategori": "Lauk Nabati", "porsi": "2 sendok makan (50g)", "kalori": 64, "karbohidrat": 11.5, "lemak": 0.3, "protein": 4.4, "gula": 0.0},
+    {"id": 12, "nama": "Kacang Tanah", "kategori": "Lauk Nabati", "porsi": "2 sendok makan (30g)", "kalori": 170, "karbohidrat": 4.8, "lemak": 14.7, "protein": 7.8, "gula": 1.4},
+    {"id": 13, "nama": "Mentimun", "kategori": "Sayuran", "porsi": "1 buah sedang (100g)", "kalori": 15, "karbohidrat": 3.6, "lemak": 0.1, "protein": 0.7, "gula": 1.7},
+    {"id": 14, "nama": "Sayur Bayam", "kategori": "Sayuran", "porsi": "1 mangkok (100g)", "kalori": 23, "karbohidrat": 3.6, "lemak": 0.4, "protein": 2.9, "gula": 0.4},
+    {"id": 15, "nama": "Sayur Brokoli", "kategori": "Sayuran", "porsi": "1 mangkok (100g)", "kalori": 34, "karbohidrat": 6.6, "lemak": 0.4, "protein": 2.8, "gula": 1.7},
+    {"id": 16, "nama": "Sayur Kubis/Kol", "kategori": "Sayuran", "porsi": "1 mangkok (100g)", "kalori": 25, "karbohidrat": 5.8, "lemak": 0.1, "protein": 1.3, "gula": 3.2},
+    {"id": 17, "nama": "Sayur Sawi Hijau", "kategori": "Sayuran", "porsi": "1 mangkok (100g)", "kalori": 25, "karbohidrat": 4.0, "lemak": 0.2, "protein": 2.0, "gula": 0.5},
+    {"id": 18, "nama": "Sayur Sawi Putih", "kategori": "Sayuran", "porsi": "1 mangkok (100g)", "kalori": 16, "karbohidrat": 2.4, "lemak": 0.2, "protein": 1.5, "gula": 0.0},
+    {"id": 19, "nama": "Susu Bear Brand", "kategori": "Susu", "porsi": "1 kaleng (189ml)", "kalori": 120, "karbohidrat": 9.0, "lemak": 6.8, "protein": 6.2, "gula": 9.0},
+    {"id": 20, "nama": "Tahu", "kategori": "Lauk Nabati", "porsi": "1 potong besar (100g)", "kalori": 76, "karbohidrat": 1.9, "lemak": 4.8, "protein": 8.1, "gula": 0.0},
+    {"id": 21, "nama": "Telur Rebus", "kategori": "Lauk Hewani", "porsi": "1 butir (50g)", "kalori": 78, "karbohidrat": 0.6, "lemak": 5.3, "protein": 6.3, "gula": 0.3},
+    {"id": 22, "nama": "Tempe", "kategori": "Lauk Nabati", "porsi": "2 potong sedang (50g)", "kalori": 96, "karbohidrat": 7.0, "lemak": 5.5, "protein": 9.5, "gula": 0.0},
+    {"id": 23, "nama": "Tomat", "kategori": "Sayuran", "porsi": "1 buah sedang (100g)", "kalori": 18, "karbohidrat": 3.9, "lemak": 0.2, "protein": 0.9, "gula": 2.6},
+    {"id": 24, "nama": "Wortel", "kategori": "Sayuran", "porsi": "1 buah sedang (100g)", "kalori": 41, "karbohidrat": 9.6, "lemak": 0.2, "protein": 0.9, "gula": 4.7},
+    {"id": 26, "nama": "Roti Gandum", "kategori": "Makanan Pokok", "porsi": "2 lembar (60g)", "kalori": 148, "karbohidrat": 24.0, "lemak": 2.4, "protein": 7.2, "gula": 3.0},
+    {"id": 27, "nama": "Kentang Rebus", "kategori": "Makanan Pokok", "porsi": "1 buah sedang (150g)", "kalori": 116, "karbohidrat": 26.0, "lemak": 0.1, "protein": 3.0, "gula": 1.3},
+    {"id": 28, "nama": "Ubi Ungu Rebus", "kategori": "Makanan Pokok", "porsi": "1 potong sedang (100g)", "kalori": 86, "karbohidrat": 20.0, "lemak": 0.1, "protein": 1.6, "gula": 4.2},
+    {"id": 29, "nama": "Ubi Kuning Rebus", "kategori": "Makanan Pokok", "porsi": "1 potong sedang (100g)", "kalori": 90, "karbohidrat": 21.0, "lemak": 0.2, "protein": 2.0, "gula": 4.2},
+    {"id": 30, "nama": "Singkong Rebus", "kategori": "Makanan Pokok", "porsi": "1 potong sedang (100g)", "kalori": 146, "karbohidrat": 35.0, "lemak": 0.3, "protein": 1.4, "gula": 1.7},
+    {"id": 34, "nama": "Kentang Kukus", "kategori": "Makanan Pokok", "porsi": "1 buah sedang (150g)", "kalori": 114, "karbohidrat": 26.0, "lemak": 0.1, "protein": 2.8, "gula": 1.2},
 ]
 
 df_makanan = pd.DataFrame(data_makanan)
@@ -452,10 +460,16 @@ df_makanan = pd.DataFrame(data_makanan)
 # 5. RULE BASE FORWARD CHAINING
 # ==============================================================================
 rules_description = {
-    "Rule 1": "IF makanan berat belum masuk ke dalam jadwal makan THEN masukkan makanan berat.",
-    "Rule 2": "IF makanan berat sudah masuk ke dalam jadwal makan THEN masukkan makanan lain selain makanan berat.",
-    "Rule 3": "IF jadwal makan adalah makan siang THEN masukkan makanan lain selain susu.",
-    "Rule 4": "IF kalori per jadwal makan melebihi ambang batas toleransi kalori THEN pindah ke jadwal makan berikutnya."
+    "Rule 1": "IF makanan pokok belum terpilih THEN pilih 1 Makanan Pokok.",
+    "Rule 2": "IF makanan pokok sudah terpilih DAN lauk belum terpilih THEN pilih 1 Lauk (Hewani atau Nabati).",
+    "Rule 3": "IF lauk sudah terpilih DAN sayuran belum terpilih THEN pilih 1 Sayuran.",
+    "Rule 4": "IF sayuran sudah terpilih DAN buah/susu belum terpilih THEN pilih 1 Buah atau 1 Susu (kecuali Susu di siang hari).",
+    "Rule 5": "IF komponen dasar lengkap DAN kalori masih di bawah target THEN masukkan makanan tambahan dengan prioritas: 1. Sayuran, 2. Buah, 3. Lauk Nabati, 4. Lauk Hewani, 5. Makanan Pokok.",
+    "Rule 6": "IF protein sudah mencapai 20% dari kebutuhan energi THEN jangan tambahkan lauk lagi.",
+    "Rule 7": "IF penambahan makanan menyebabkan total gula per jadwal makan melebihi batas 15 gram THEN lewati makanan tersebut.",
+    "Rule 8": "IF total karbohidrat sudah mencapai batas THEN jangan tambahkan makanan pokok lagi.",
+    "Rule 9": "IF total lemak sudah mencapai batas THEN jangan tambahkan lauk tinggi lemak.",
+    "Rule 10": "IF kalori mencapai target atau melebihi batas toleransi (+50 kkal) THEN hentikan pencarian menu."
 }
 
 # ==============================================================================
@@ -486,7 +500,7 @@ def hitung_bmr(berat_badan, tinggi_badan, umur, jenis_kelamin):
     Perempuan : BMR = 655 + (9.6 * berat) + (1.8 * tinggi) - (4.7 * umur)
     """
     if jenis_kelamin == "Laki-laki":
-        bmr = 66 + (13.7 * berat_badan) + (5 * tinggi_badan) - (6.8 * umur)
+        bmr = 66.5 + (13.7 * berat_badan) + (5 * tinggi_badan) - (6.8 * umur)
     else:
         bmr = 655 + (9.6 * berat_badan) + (1.8 * tinggi_badan) - (4.7 * umur)
     return round(bmr, 2)
@@ -546,16 +560,25 @@ def forward_chaining_menu(tee):
         # Fakta-fakta awal di working memory untuk jadwal makan ini
         selected_items = []
         current_calories = 0.0
-        makanan_berat_terpilih = False
+        current_sugar = 0.0
+        current_protein = 0.0
+        current_carbohydrate = 0.0
+        current_fat = 0.0
         toleransi_kalori = target_kalori + 50.0
+        
+        # Status komponen gizi terpilih
+        pokok_terpilih = False
+        lauk_terpilih = False
+        sayur_terpilih = False
+        buah_atau_susu_terpilih = False
         
         iterasi = 1
         keep_looping = True
         
         while keep_looping:
-            # Rule 4: Cek apakah kalori saat ini sudah melebihi target
+            # Rule 10: Cek apakah kalori saat ini sudah melebihi target
             if current_calories >= target_kalori:
-                logs.append(f"   <span class='trace-rule'>[Rule 4 Terpicu]</span> Kalori saat ini ({current_calories:.1f} kkal) telah mencapai/melebihi target kalori ({target_kalori:.1f} kkal). Menghentikan pencarian menu {jadwal}.")
+                logs.append(f"   <span class='trace-rule'>[Rule 10 Terpicu]</span> Kalori saat ini ({current_calories:.1f} kkal) telah mencapai/melebihi target kalori ({target_kalori:.1f} kkal). Menghentikan pencarian menu {jadwal}.")
                 break
             
             # Cari kandidat makanan berikutnya
@@ -576,40 +599,167 @@ def forward_chaining_menu(tee):
                     if not fallback_mode and item['id'] in makanan_terpilih_hari_ini:
                         continue
                         
-                    # 3. Rule 3: Makan Siang tidak boleh mengandung Susu
+                    # 3. Rule 4 (Susu): Makan Siang tidak boleh mengandung Susu
                     if jadwal == "Makan Siang" and item['kategori'] == "Susu":
-                        # Log Rule 3 diabaikan/dilewati
-                        if iterasi == 1 and not fallback_mode:
-                            logs.append(f"   <span class='trace-rule'>[Rule 3 Terpicu]</span> Melewati '{item['nama']}' (kategori Susu) karena jadwal makan siang.")
                         continue
                     
-                    # Cek Rule 1 & Rule 2
-                    # Rule 1: Makanan berat belum terpilih -> Prioritaskan Makanan Berat
-                    if not makanan_berat_terpilih:
-                        if item['kategori'] == "Makanan Berat":
-                            # Cek toleransi kalori
-                            if current_calories + item['kalori'] <= toleransi_kalori:
-                                # Aksi
-                                selected_items.append(item)
-                                current_calories += item['kalori']
-                                makanan_terpilih_hari_ini.add(item['id'])
-                                makanan_berat_terpilih = True
-                                kandidat_ditemukan = True
-                                logs.append(f"   <span class='trace-rule'>[Rule 1 Terpicu]</span> Makanan berat belum terpilih. Memasukkan <span class='trace-success'>'{item['nama']}' ({item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal.")
-                                break # Keluar dari loop item untuk mengevaluasi status berikutnya
+                    # --- EVALUASI ATURAN INFERENSI ---
                     
-                    # Rule 2: Makanan berat sudah terpilih -> Pilih selain Makanan Berat
-                    else:
-                        if item['kategori'] != "Makanan Berat":
-                            # Cek toleransi kalori
+                    # Rule 1: Makanan Pokok belum terpilih -> Pilih Makanan Pokok
+                    if not pokok_terpilih:
+                        if item['kategori'] == "Makanan Pokok":
+                            # Rule 8: IF total karbohidrat sudah mencapai batas THEN jangan tambahkan makanan pokok lagi
+                            limit_karbohidrat = (0.60 * target_kalori) / 4
+                            if current_carbohydrate >= limit_karbohidrat or (current_carbohydrate + item['karbohidrat'] > limit_karbohidrat):
+                                logs.append(f"   <span class='trace-rule'>[Rule 8 Terpicu]</span> Karbohidrat telah mencapai batas ({current_carbohydrate + item['karbohidrat']:.0f} g >= {limit_karbohidrat:.0f} g). Melewati {item['nama']}.")
+                                continue
+                                
+                            # Rule 7: Batasi gula maksimal 15 gram per jadwal makan
+                            if current_sugar + item['gula'] > 15.0:
+                                logs.append(f"   <span class='trace-rule'>[Rule 7 Terpicu]</span> Melewati '{item['nama']}' (gula: {item['gula']}g) karena total gula akan melebihi batas 15g.")
+                                continue
                             if current_calories + item['kalori'] <= toleransi_kalori:
-                                # Aksi
                                 selected_items.append(item)
                                 current_calories += item['kalori']
+                                current_sugar += item['gula']
+                                current_protein += item['protein']
+                                current_carbohydrate += item['karbohidrat']
+                                current_fat += item['lemak']
                                 makanan_terpilih_hari_ini.add(item['id'])
+                                pokok_terpilih = True
                                 kandidat_ditemukan = True
-                                logs.append(f"   <span class='trace-rule'>[Rule 2 Terpicu]</span> Makanan berat sudah terpilih. Memasukkan makanan penunjang <span class='trace-success'>'{item['nama']}' ({item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal.")
-                                break # Keluar dari loop item untuk mengevaluasi status berikutnya
+                                logs.append(f"   <span class='trace-rule'>[Rule 1 Terpicu]</span> Makanan pokok belum terpilih. Memasukkan <span class='trace-success'>'{item['nama']}' ({item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal, Gula: {current_sugar:.1f} g, Protein: {current_protein:.1f} g, Karbohidrat: {current_carbohydrate:.1f} g, Lemak: {current_fat:.1f} g.")
+                                break
+                                
+                    # Rule 2: Lauk belum terpilih -> Pilih Lauk (Hewani atau Nabati)
+                    elif not lauk_terpilih:
+                        if item['kategori'] in ["Lauk Hewani", "Lauk Nabati"]:
+                            # Rule 9: IF total lemak sudah mencapai batas THEN jangan tambahkan lauk tinggi lemak
+                            if item['lemak'] >= 5.0:
+                                limit_fat = (0.25 * target_kalori) / 9
+                                if current_fat >= limit_fat or (current_fat + item['lemak'] > limit_fat):
+                                    logs.append(f"   <span class='trace-rule'>[Rule 9 Terpicu]</span> Lemak telah mencapai batas ({current_fat + item['lemak']:.0f} g >= {limit_fat:.0f} g). Melewati {item['nama']}.")
+                                    continue
+                                    
+                            # Rule 7: Batasi gula maksimal 15 gram per jadwal makan
+                            if current_sugar + item['gula'] > 15.0:
+                                logs.append(f"   <span class='trace-rule'>[Rule 7 Terpicu]</span> Melewati '{item['nama']}' (gula: {item['gula']}g) karena total gula akan melebihi batas 15g.")
+                                continue
+                            if current_calories + item['kalori'] <= toleransi_kalori:
+                                selected_items.append(item)
+                                current_calories += item['kalori']
+                                current_sugar += item['gula']
+                                current_protein += item['protein']
+                                current_carbohydrate += item['karbohidrat']
+                                current_fat += item['lemak']
+                                makanan_terpilih_hari_ini.add(item['id'])
+                                lauk_terpilih = True
+                                kandidat_ditemukan = True
+                                logs.append(f"   <span class='trace-rule'>[Rule 2 Terpicu]</span> Lauk belum terpilih. Memasukkan <span class='trace-success'>'{item['nama']}' ({item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal, Gula: {current_sugar:.1f} g, Protein: {current_protein:.1f} g, Karbohidrat: {current_carbohydrate:.1f} g, Lemak: {current_fat:.1f} g.")
+                                break
+                                
+                    # Rule 3: Sayuran belum terpilih -> Pilih Sayuran
+                    elif not sayur_terpilih:
+                        if item['kategori'] == "Sayuran":
+                            # Rule 7: Batasi gula maksimal 15 gram per jadwal makan
+                            if current_sugar + item['gula'] > 15.0:
+                                logs.append(f"   <span class='trace-rule'>[Rule 7 Terpicu]</span> Melewati '{item['nama']}' (gula: {item['gula']}g) karena total gula akan melebihi batas 15g.")
+                                continue
+                            if current_calories + item['kalori'] <= toleransi_kalori:
+                                selected_items.append(item)
+                                current_calories += item['kalori']
+                                current_sugar += item['gula']
+                                current_protein += item['protein']
+                                current_carbohydrate += item['karbohidrat']
+                                current_fat += item['lemak']
+                                makanan_terpilih_hari_ini.add(item['id'])
+                                sayur_terpilih = True
+                                kandidat_ditemukan = True
+                                logs.append(f"   <span class='trace-rule'>[Rule 3 Terpicu]</span> Sayuran belum terpilih. Memasukkan <span class='trace-success'>'{item['nama']}' ({item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal, Gula: {current_sugar:.1f} g, Protein: {current_protein:.1f} g, Karbohidrat: {current_carbohydrate:.1f} g, Lemak: {current_fat:.1f} g.")
+                                break
+                                
+                    # Rule 4: Buah atau Susu belum terpilih -> Pilih Buah atau Susu
+                    elif not buah_atau_susu_terpilih:
+                        if item['kategori'] in ["Buah", "Susu"]:
+                            # Rule 7: Batasi gula maksimal 15 gram per jadwal makan
+                            if current_sugar + item['gula'] > 15.0:
+                                logs.append(f"   <span class='trace-rule'>[Rule 7 Terpicu]</span> Melewati '{item['nama']}' (gula: {item['gula']}g) karena total gula akan melebihi batas 15g.")
+                                continue
+                            if current_calories + item['kalori'] <= toleransi_kalori:
+                                selected_items.append(item)
+                                current_calories += item['kalori']
+                                current_sugar += item['gula']
+                                current_protein += item['protein']
+                                current_carbohydrate += item['karbohidrat']
+                                current_fat += item['lemak']
+                                makanan_terpilih_hari_ini.add(item['id'])
+                                buah_atau_susu_terpilih = True
+                                kandidat_ditemukan = True
+                                logs.append(f"   <span class='trace-rule'>[Rule 4 Terpicu]</span> Buah/Susu belum terpilih. Memasukkan <span class='trace-success'>'{item['nama']}' ({item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal, Gula: {current_sugar:.1f} g, Protein: {current_protein:.1f} g, Karbohidrat: {current_carbohydrate:.1f} g, Lemak: {current_fat:.1f} g.")
+                                break
+                                
+                    # Rule 5: Komponen dasar lengkap, tapi kalori masih kurang -> Tambahkan lauk atau penunjang lain berdasarkan prioritas
+                    else:
+                        prioritas_kategori = ["Sayuran", "Buah", "Lauk Nabati", "Lauk Hewani", "Makanan Pokok"]
+                        item_ditemukan = False
+                        
+                        for kategori_target in prioritas_kategori:
+                            if item_ditemukan:
+                                break
+                                
+                            for sub_item in data_makanan:
+                                # 1. Pastikan makanan belum ada di jadwal makan ini
+                                if sub_item['id'] in [x['id'] for x in selected_items]:
+                                    continue
+                                
+                                # 2. Cek variasi harian (kecuali jika mode fallback)
+                                if not fallback_mode and sub_item['id'] in makanan_terpilih_hari_ini:
+                                    continue
+                                    
+                                # 3. Cek kategori target
+                                if sub_item['kategori'] == kategori_target:
+                                    # Rule 8: IF total karbohidrat sudah mencapai batas THEN jangan tambahkan makanan pokok lagi
+                                    if kategori_target == "Makanan Pokok":
+                                        limit_karbohidrat = (0.60 * target_kalori) / 4
+                                        if current_carbohydrate >= limit_karbohidrat or (current_carbohydrate + sub_item['karbohidrat'] > limit_karbohidrat):
+                                            logs.append(f"   <span class='trace-rule'>[Rule 8 Terpicu]</span> Karbohidrat telah mencapai batas ({current_carbohydrate + sub_item['karbohidrat']:.0f} g >= {limit_karbohidrat:.0f} g). Melewati {sub_item['nama']}.")
+                                            continue
+                                            
+                                    # Rule 6: IF protein sudah mencapai 20% dari kebutuhan energi THEN jangan tambahkan lauk lagi
+                                    if kategori_target in ["Lauk Hewani", "Lauk Nabati"]:
+                                        # Protein menyumbang sekitar 20% dari target energi, 1 gram protein = 4 kkal
+                                        limit_protein = (0.20 * target_kalori) / 4
+                                        if current_protein >= limit_protein or (current_protein + sub_item['protein'] > limit_protein):
+                                            logs.append(f"   <span class='trace-rule'>[Rule 6 Terpicu]</span> Melewati '{sub_item['nama']}' ({sub_item['kategori']}) karena protein sudah mencapai 20% dari kebutuhan energi ({current_protein + sub_item['protein']:.1f}g >= {limit_protein:.1f}g).")
+                                            continue
+                                            
+                                    # Rule 9: IF total lemak sudah mencapai batas THEN jangan tambahkan lauk tinggi lemak
+                                    if kategori_target in ["Lauk Hewani", "Lauk Nabati"] and sub_item['lemak'] >= 5.0:
+                                        limit_fat = (0.25 * target_kalori) / 9
+                                        if current_fat >= limit_fat or (current_fat + sub_item['lemak'] > limit_fat):
+                                            logs.append(f"   <span class='trace-rule'>[Rule 9 Terpicu]</span> Lemak telah mencapai batas ({current_fat + sub_item['lemak']:.0f} g >= {limit_fat:.0f} g). Melewati {sub_item['nama']}.")
+                                            continue
+                                            
+                                    # Rule 7: Batasi gula maksimal 15 gram per jadwal makan
+                                    if current_sugar + sub_item['gula'] > 15.0:
+                                        logs.append(f"   <span class='trace-rule'>[Rule 7 Terpicu]</span> Melewati '{sub_item['nama']}' (gula: {sub_item['gula']}g) karena total gula akan melebihi batas 15g.")
+                                        continue
+                                        
+                                    if current_calories + sub_item['kalori'] <= toleransi_kalori:
+                                        selected_items.append(sub_item)
+                                        current_calories += sub_item['kalori']
+                                        current_sugar += sub_item['gula']
+                                        current_protein += sub_item['protein']
+                                        current_carbohydrate += sub_item['karbohidrat']
+                                        current_fat += sub_item['lemak']
+                                        makanan_terpilih_hari_ini.add(sub_item['id'])
+                                        kandidat_ditemukan = True
+                                        item_ditemukan = True
+                                        logs.append(f"   <span class='trace-rule'>[Rule 5 Terpicu]</span> Kalori belum mencapai target. Menambahkan '{kategori_target}': <span class='trace-success'>'{sub_item['nama']}' ({sub_item['kalori']} kkal)</span>. Total Kalori: {current_calories:.1f} kkal, Gula: {current_sugar:.1f} g, Protein: {current_protein:.1f} g, Karbohidrat: {current_carbohydrate:.1f} g, Lemak: {current_fat:.1f} g.")
+                                        break
+                        
+                        if item_ditemukan:
+                            break
                 
             # Jika dalam loop tidak menemukan kandidat makanan apa pun yang muat dalam toleransi kalori
             if not kandidat_ditemukan:
@@ -617,7 +767,7 @@ def forward_chaining_menu(tee):
                 keep_looping = False
             
             iterasi += 1
-            if iterasi > 10:  # Safety break
+            if iterasi > 12:  # Safety break
                 break
         
         # Simpan hasil menu untuk jadwal makan ini
@@ -635,10 +785,110 @@ def forward_chaining_menu(tee):
     return rekomendasi, logs
 
 # ==============================================================================
+# SYNC URL QUERY PARAMETERS FOR PERSISTENT STATE ON REFRESH
+# ==============================================================================
+def save_state_to_url():
+    try:
+        # Modern Streamlit
+        st.query_params["nama"] = st.session_state.nama
+        st.query_params["jenis_kelamin"] = st.session_state.jenis_kelamin
+        st.query_params["umur"] = str(st.session_state.umur)
+        st.query_params["berat_badan"] = str(st.session_state.berat_badan)
+        st.query_params["tinggi_badan"] = str(st.session_state.tinggi_badan)
+        st.query_params["level_aktivitas"] = st.session_state.level_aktivitas
+        st.query_params["page"] = st.session_state.page
+    except AttributeError:
+        # Older Streamlit
+        try:
+            params = {
+                "nama": [st.session_state.nama],
+                "jenis_kelamin": [st.session_state.jenis_kelamin],
+                "umur": [str(st.session_state.umur)],
+                "berat_badan": [str(st.session_state.berat_badan)],
+                "tinggi_badan": [str(st.session_state.tinggi_badan)],
+                "level_aktivitas": [st.session_state.level_aktivitas],
+                "page": [st.session_state.page]
+            }
+            st.experimental_set_query_params(**params)
+        except:
+            pass
+
+def clear_query_params():
+    try:
+        # Modern Streamlit
+        st.query_params.clear()
+    except AttributeError:
+        # Older Streamlit
+        try:
+            st.experimental_set_query_params()
+        except:
+            pass
+
+def load_state_from_url():
+    def get_param(key, default):
+        try:
+            # Modern Streamlit
+            if key in st.query_params:
+                return st.query_params[key]
+        except AttributeError:
+            pass
+        try:
+            # Older Streamlit
+            params = st.experimental_get_query_params()
+            if key in params and len(params[key]) > 0:
+                return params[key][0]
+        except:
+            pass
+        return default
+
+    # Only load if page parameter is in URL
+    url_page = get_param("page", None)
+    if url_page is not None:
+        st.session_state.page = url_page
+        st.session_state.nama = get_param("nama", "")
+        st.session_state.jenis_kelamin = get_param("jenis_kelamin", "Laki-laki")
+        try:
+            st.session_state.umur = int(get_param("umur", "30"))
+        except ValueError:
+            st.session_state.umur = 30
+            
+        try:
+            st.session_state.berat_badan = float(get_param("berat_badan", "60.0"))
+        except ValueError:
+            st.session_state.berat_badan = 60.0
+            
+        try:
+            st.session_state.tinggi_badan = float(get_param("tinggi_badan", "160.0"))
+        except ValueError:
+            st.session_state.tinggi_badan = 160.0
+            
+        st.session_state.level_aktivitas = get_param("level_aktivitas", "Sedang")
+        
+        # Calculate derived values if we are on Hasil page
+        if st.session_state.page == "Hasil":
+            imt, status_imt = hitung_imt(st.session_state.berat_badan, st.session_state.tinggi_badan)
+            bmr = hitung_bmr(st.session_state.berat_badan, st.session_state.tinggi_badan, st.session_state.umur, st.session_state.jenis_kelamin)
+            tee = hitung_tee(bmr, st.session_state.level_aktivitas)
+            
+            st.session_state.imt = imt
+            st.session_state.status_imt = status_imt
+            st.session_state.bmr = bmr
+            st.session_state.tee = tee
+            
+            rekomendasi, logs = forward_chaining_menu(tee)
+            st.session_state.rekomendasi_menu = rekomendasi
+            st.session_state.inference_logs = logs
+
+# Run initial load on start
+if 'loaded_from_url' not in st.session_state:
+    load_state_from_url()
+    st.session_state.loaded_from_url = True
+
+# ==============================================================================
 # 10. HEADER DAN NAVIGASI HORIZONTAL
 # ==============================================================================
 # Global Header
-st.markdown('<h1 class="main-title">Rekomendasi Menu Diet Penderita Diabetes Mellitus<br/>Berdasarkan Kebutuhan Energi Harian</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-title">Rekomendasi Menu Makanan Bagi Penderita Diabetes Mellitus<br/>Berdasarkan Kebutuhan Energi Harian</h1>', unsafe_allow_html=True)
 st.markdown('<p class="subtitle">Menggunakan Metode Forward Chaining</p>', unsafe_allow_html=True)
 
 # Page Mapping
@@ -674,6 +924,7 @@ nav_choice = st.radio(
 # Update session state page based on selection
 if nav_choice != current_nav:
     st.session_state.page = nav_to_page[nav_choice]
+    save_state_to_url()
     st.rerun()
 
 # ==============================================================================
@@ -712,6 +963,7 @@ if st.session_state.page == "Beranda":
     st.markdown("<br>", unsafe_allow_html=True)
     if st.button("Mulai Konsultasi Diet 🩺", use_container_width=True, type="primary"):
         st.session_state.page = "Konsultasi"
+        save_state_to_url()
         st.rerun()
 
 # ==============================================================================
@@ -774,6 +1026,7 @@ elif st.session_state.page == "Konsultasi":
                 # Redirect ke halaman hasil
                 st.success("Konsultasi berhasil diproses! Mengalihkan ke halaman hasil...")
                 st.session_state.page = "Hasil"
+                save_state_to_url()
                 st.rerun()
 
     with col2:
@@ -877,96 +1130,87 @@ elif st.session_state.page == "Hasil":
         """, unsafe_allow_html=True)
         
         # 3. Pembagian Kalori Harian
-        st.markdown("<div class='custom-card'>", unsafe_allow_html=True)
-        st.markdown("<div class='card-title'>⚖️ Distribusi Target Kalori Menu Harian</div>", unsafe_allow_html=True)
-        
-        rec = st.session_state.rekomendasi_menu
-        
-        col_sar, col_sia, col_mal = st.columns(3)
-        with col_sar:
-            s_target = rec['Sarapan']['target']
-            s_act = rec['Sarapan']['total_kalori']
-            s_pct = min(1.0, s_act / s_target) if s_target > 0 else 0
-            st.metric("Sarapan (30% TEE)", f"{s_act:.1f} / {s_target:.1f} kkal")
-            st.progress(s_pct)
-            st.caption(f"Realisasi kalori menu: {s_pct*100:.1f}% dari target sarapan")
+        with st.container(border=True):
+            st.markdown("<div class='card-title'>⚖️ Distribusi Target Kalori Menu Harian</div>", unsafe_allow_html=True)
             
-        with col_sia:
-            si_target = rec['Makan Siang']['target']
-            si_act = rec['Makan Siang']['total_kalori']
-            si_pct = min(1.0, si_act / si_target) if si_target > 0 else 0
-            st.metric("Makan Siang (40% TEE)", f"{si_act:.1f} / {si_target:.1f} kkal")
-            st.progress(si_pct)
-            st.caption(f"Realisasi kalori menu: {si_pct*100:.1f}% dari target makan siang")
+            rec = st.session_state.rekomendasi_menu
             
-        with col_mal:
-            m_target = rec['Makan Malam']['target']
-            m_act = rec['Makan Malam']['total_kalori']
-            m_pct = min(1.0, m_act / m_target) if m_target > 0 else 0
-            st.metric("Makan Malam (30% TEE)", f"{m_act:.1f} / {m_target:.1f} kkal")
-            st.progress(m_pct)
-            st.caption(f"Realisasi kalori menu: {m_pct*100:.1f}% dari target makan malam")
-            
-        st.markdown("</div>", unsafe_allow_html=True)
+            col_sar, col_sia, col_mal = st.columns(3)
+            with col_sar:
+                s_target = rec['Sarapan']['target']
+                s_act = rec['Sarapan']['total_kalori']
+                s_pct = min(1.0, s_act / s_target) if s_target > 0 else 0
+                st.metric("Sarapan (30% TEE)", f"{s_act:.1f} / {s_target:.1f} kkal")
+                st.progress(s_pct)
+                st.caption(f"Realisasi kalori menu: {s_pct*100:.1f}% dari target sarapan")
+                
+            with col_sia:
+                si_target = rec['Makan Siang']['target']
+                si_act = rec['Makan Siang']['total_kalori']
+                si_pct = min(1.0, si_act / si_target) if si_target > 0 else 0
+                st.metric("Makan Siang (40% TEE)", f"{si_act:.1f} / {si_target:.1f} kkal")
+                st.progress(si_pct)
+                st.caption(f"Realisasi kalori menu: {si_pct*100:.1f}% dari target makan siang")
+                
+            with col_mal:
+                m_target = rec['Makan Malam']['target']
+                m_act = rec['Makan Malam']['total_kalori']
+                m_pct = min(1.0, m_act / m_target) if m_target > 0 else 0
+                st.metric("Makan Malam (30% TEE)", f"{m_act:.1f} / {m_target:.1f} kkal")
+                st.progress(m_pct)
+                st.caption(f"Realisasi kalori menu: {m_pct*100:.1f}% dari target makan malam")
         
         # 4. Hasil Susunan Menu Makanan Sehat
         st.markdown("<h3 style='margin-bottom:10px;'>🍽️ Susunan Menu Makanan Hasil Inferensi</h3>", unsafe_allow_html=True)
         
         for jadwal in ["Sarapan", "Makan Siang", "Makan Malam"]:
-            st.markdown(f"<div class='custom-card'>", unsafe_allow_html=True)
-            emoji_map = {"Sarapan": "🌅", "Makan Siang": "☀️", "Makan Malam": "🌙"}
-            st.markdown(f"<div class='card-title'>{emoji_map.get(jadwal, '🍽️')} Menu {jadwal}</div>", unsafe_allow_html=True)
-            
-            jadwal_data = rec[jadwal]
-            menu_items = jadwal_data['menu']
-            
-            if len(menu_items) == 0:
-                st.info("Tidak ada makanan yang cocok yang dapat disusun untuk jadwal makan ini.")
-            else:
-                # Build table
-                table_rows = []
-                for item in menu_items:
-                    table_rows.append({
-                        "Nama Makanan": item['nama'],
-                        "Kategori": item['kategori'],
-                        "Kalori (kkal)": item['kalori'],
-                        "Karbohidrat (g)": item['karbohidrat'],
-                        "Lemak (g)": item['lemak'],
-                        "Protein (g)": item['protein'],
-                        "Gula (g)": item['gula']
-                    })
-                df_menu_tabel = pd.DataFrame(table_rows)
+            with st.container(border=True):
+                emoji_map = {"Sarapan": "🌅", "Makan Siang": "☀️", "Makan Malam": "🌙"}
+                st.markdown(f"<div class='card-title'>{emoji_map.get(jadwal, '🍽️')} Menu {jadwal}</div>", unsafe_allow_html=True)
                 
-                # Show Table
-                st.dataframe(df_menu_tabel, use_container_width=True, hide_index=True)
+                jadwal_data = rec[jadwal]
+                menu_items = jadwal_data['menu']
                 
-                # Show Nutrients Summary for this meal
-                st.markdown(f"""
-                <div style="background-color: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px solid #CBD5E1; margin-top: 10px;">
-                    <span style="font-weight:600; color:#0F766E;">Total Nutrisi Menu {jadwal}:</span>
-                    <span style="margin-left: 15px;">🔥 Kalori: <b>{jadwal_data['total_kalori']} kkal</b></span> | 
-                    <span style="margin-left: 10px;">🌾 Karbohidrat: <b>{jadwal_data['total_karbohidrat']} g</b></span> | 
-                    <span style="margin-left: 10px;">🥩 Protein: <b>{jadwal_data['total_protein']} g</b></span> | 
-                    <span style="margin-left: 10px;">🧈 Lemak: <b>{jadwal_data['total_lemak']} g</b></span> | 
-                    <span style="margin-left: 10px;">🍬 Gula: <b>{jadwal_data['total_gula']} g</b></span>
-                </div>
-                """, unsafe_allow_html=True)
-                
-            st.markdown("</div>", unsafe_allow_html=True)
+                if len(menu_items) == 0:
+                    st.info("Tidak ada makanan yang cocok yang dapat disusun untuk jadwal makan ini.")
+                else:
+                    # Build table
+                    table_rows = []
+                    for item in menu_items:
+                        table_rows.append({
+                            "Nama Makanan": item['nama'],
+                            "Kategori": item['kategori'],
+                            "Takaran Porsi": item.get('porsi', '-'),
+                            "Kalori (kkal)": item['kalori'],
+                            "Karbohidrat (g)": item['karbohidrat'],
+                            "Lemak (g)": item['lemak'],
+                            "Protein (g)": item['protein'],
+                            "Gula (g)": item['gula']
+                        })
+                    df_menu_tabel = pd.DataFrame(table_rows)
+                    
+                    # Show Table
+                    st.dataframe(df_menu_tabel, use_container_width=True, hide_index=True)
+                    
+                    # Show Nutrients Summary for this meal
+                    st.markdown(f"""
+                    <div style="background-color: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px solid #CBD5E1; margin-top: 10px; margin-bottom: 12px;">
+                        <span style="font-weight:600; color:#0F766E;">Total Nutrisi Menu {jadwal}:</span>
+                        <span style="margin-left: 15px;">🔥 Kalori: <b>{jadwal_data['total_kalori']} kkal</b></span> | 
+                        <span style="margin-left: 10px;">🌾 Karbohidrat: <b>{jadwal_data['total_karbohidrat']} g</b></span> | 
+                        <span style="margin-left: 10px;">🥩 Protein: <b>{jadwal_data['total_protein']} g</b></span> | 
+                        <span style="margin-left: 10px;">🧈 Lemak: <b>{jadwal_data['total_lemak']} g</b></span> | 
+                        <span style="margin-left: 10px;">🍬 Gula: <b>{jadwal_data['total_gula']} g</b></span>
+                    </div>
+                    """, unsafe_allow_html=True)
             
-        # 5. Inference Trace (Log Forward Chaining)
-        with st.expander("🔍 Lihat Alur Pelacakan Aturan (Trace Forward Chaining)"):
-            st.markdown("<div class='trace-container'>", unsafe_allow_html=True)
-            for line in st.session_state.inference_logs:
-                st.markdown(f"<div class='trace-line'>{line}</div>", unsafe_allow_html=True)
-            st.markdown("</div>", unsafe_allow_html=True)
-            
+
         # 6. Kesimpulan & Penutup
         st.markdown(f"""
         <div class="custom-card" style="border-left: 5px solid #0F766E; background-color: #F0FDFA;">
             <div class="card-title" style="color: #0F766E;">Kesimpulan</div>
             <div class="card-content" style="color: #0F766E; font-weight: 500;">
-                Berdasarkan data tubuh dan tingkat aktivitas yang dimasukkan, sistem menghitung IMT, BMR dan TEE untuk menentukan kebutuhan energi harian. Selanjutnya metode Forward Chaining digunakan untuk menyusun menu makanan sehat berdasarkan aturan dan pembatasan kalori sehingga menghasilkan rekomendasi menu yang sesuai bagi penderita Diabetes Mellitus.
+                Berdasarkan data tubuh dan tingkat aktivitas yang dimasukkan, sistem menghitung IMT, BMR dan TEE untuk menentukan kebutuhan energi harian.
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -987,6 +1231,9 @@ elif st.session_state.page == "Hasil":
             st.session_state.tee = None
             st.session_state.rekomendasi_menu = None
             st.session_state.inference_logs = None
+            
+            # Clear query parameters
+            clear_query_params()
             
             # Redirect to home or consultation
             st.session_state.page = "Konsultasi"
